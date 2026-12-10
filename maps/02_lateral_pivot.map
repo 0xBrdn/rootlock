@@ -1,0 +1,22 @@
+MAX_TURNS=16
+INITIAL_SLA=90
+AP_PER_TURN=3
+
+GRID
+##################
+#.....R....R.....#
+#..#..#....#..#..#
+E..R..S....S..R.V#
+#..#..#....#..#..#
+#.....R....R.....#
+#..#..........#..#
+E..R..........R..#
+##################
+
+WAVES
+TURN 1 SCANNER 0 3
+TURN 2 LATERAL 0 7
+TURN 4 LATERAL 0 3
+TURN 6 SCANNER 0 7
+TURN 8 LATERAL 0 3
+TURN 10 LATERAL 0 7
