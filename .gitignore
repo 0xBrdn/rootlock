@@ -1,0 +1,29 @@
+# Build outputs and compiled binaries
+/build/
+*.o
+*.d
+*.out
+rootlock
+test_runner
+*.dSYM/
+
+# macOS filesystem metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors and language server caches
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cache/
+compile_commands.json
+
+# Local temporary and environment files
+*.tmp
+*.log
+.env
+.env.*
