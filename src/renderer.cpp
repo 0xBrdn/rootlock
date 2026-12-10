@@ -146,7 +146,28 @@ void render_event_log(const GameState &state, std::ostream &out) {
     out << '\n';
 }
 
-void render_command_help(std::ostream &out) {
+void render_command_help(const GameState &state, std::ostream &out) {
+    if (state.outcome == Outcome::Victory) {
+        out << kBold << kGreen << "OUTCOME: VICTORY — Network defended with " << state.sla
+            << "% SLA.\n"
+            << kReset;
+        return;
+    }
+    if (state.outcome == Outcome::DefeatVaultBreached) {
+        out << kBold << kBrightRed << "OUTCOME: DEFEAT — Critical Vault compromised.\n" << kReset;
+        return;
+    }
+    if (state.outcome == Outcome::DefeatExfilEscaped) {
+        out << kBold << kBrightRed << "OUTCOME: DEFEAT — Exfiltration payload escaped perimeter.\n"
+            << kReset;
+        return;
+    }
+    if (state.outcome == Outcome::DefeatSlaCollapsed) {
+        out << kBold << kBrightRed << "OUTCOME: DEFEAT — Availability SLA dropped to 0%.\n"
+            << kReset;
+        return;
+    }
+
     out << "COMMANDS: drop <x> <y> (1 AP) | isolate <x> <y> (1 AP) | "
         << "honeypot <x> <y> (2 AP) | patch <x> <y> (2 AP) | pass | quit\n";
 }
@@ -160,7 +181,7 @@ void render_game(const GameState &state, std::ostream &out) {
     render_grid(state, out);
     render_legend(out);
     render_event_log(state, out);
-    render_command_help(out);
+    render_command_help(state, out);
 }
 
 } // namespace rootlock
