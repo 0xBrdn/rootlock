@@ -25,3 +25,4 @@
 
 void run_map_loader_tests();
 void run_pathfinding_tests();
+void run_actions_tests();
