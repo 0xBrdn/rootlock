@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Clang on Ubuntu
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y clang
+
+      - name: Verify compiler version
+        run: clang++ --version
+
+      - name: Build release binary with strict warnings
+        run: make build
+
+      - name: Run unit and simulation tests under ASan and UBSan
+        run: make test
+
+      - name: Verify commit message conventions
+        run: |
+          if git log --format=%s | grep -E '^(feat|fix|chore|docs|refactor|test|ci|style|perf|build)(\(.+\))?!?:'; then
+            echo "Error: Conventional commit prefixes are prohibited."
+            exit 1
+          fi
+
+      - name: Verify repository hygiene
+        run: |
+          test -f LICENSE
